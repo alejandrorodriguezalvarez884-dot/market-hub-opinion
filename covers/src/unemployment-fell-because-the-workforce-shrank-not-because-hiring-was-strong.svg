@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <!-- Felt appliqué, stitched by hand: a game of musical chairs with three chairs and three seated figures, nobody left standing, because a line of other figures is walking out through an open door. -->
+  <defs>
+    <filter id="felt" x="-3%" y="-3%" width="106%" height="106%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="2" seed="3" result="w"/>
+      <feDisplacementMap in="SourceGraphic" in2="w" scale="7" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="9" result="f"/>
+      <feColorMatrix in="f" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.55 -0.12" result="fz"/>
+      <feComposite in="fz" in2="d" operator="in" result="fuzz"/>
+      <feMerge><feMergeNode in="d"/><feMergeNode in="fuzz"/></feMerge>
+    </filter>
+    <filter id="lift" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="5" dy="9" stdDeviation="6" flood-color="#0c1a14" flood-opacity=".5"/>
+    </filter>
+    <filter id="ground" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="3" seed="21"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 0.9  0 0 0 0.3 -0.08"/>
+    </filter>
+    <g id="sitter">
+      <path d="M-34 -70 h68 v92 h-68 z" rx="10"/>
+      <path d="M-34 14 h108 v40 h-108 z"/>
+      <path d="M40 50 h34 v112 h-34 z"/>
+    </g>
+  </defs>
+  <rect width="1600" height="900" fill="#24493b"/>
+  <rect width="1600" height="900" filter="url(#ground)" opacity=".5"/>
+  <!-- the floor -->
+  <g filter="url(#lift)"><path d="M0 720 H1600 V900 H0 Z" fill="#8a5a36" filter="url(#felt)"/></g>
+  <path d="M0 734 H1600" stroke="#f1e3c0" stroke-width="4" stroke-dasharray="18 14" opacity=".8"/>
+  <!-- the open door, with the light behind it -->
+  <g filter="url(#lift)">
+    <g filter="url(#felt)">
+      <rect x="1300" y="210" width="240" height="512" fill="#f3d98a"/>
+      <path d="M1300 210 L1196 250 V760 L1300 722 Z" fill="#b0452f"/>
+    </g>
+  </g>
+  <rect x="1292" y="202" width="256" height="528" fill="none" stroke="#f1e3c0" stroke-width="4" stroke-dasharray="16 12"/>
+  <circle cx="1214" cy="500" r="9" fill="#f3d98a"/>
+  <!-- three chairs with their sitters -->
+  <g id="row">
+    <g transform="translate(250 560)" filter="url(#lift)">
+      <g filter="url(#felt)">
+        <path d="M-78 -190 h34 v352 h-34 z M-78 20 h150 v30 h-150 z M40 46 h32 v116 h-32 z" fill="#d9b36a"/>
+        <g fill="#2f6f9a"><use href="#sitter"/></g>
+        <circle cx="0" cy="-118" r="44" fill="#f0c9a0"/>
+      </g>
+      <path d="M-61 -176 V150" stroke="#7a5a20" stroke-width="3" stroke-dasharray="12 10"/>
+      <path d="M-24 -58 h48 v70" fill="none" stroke="#e8f1f5" stroke-width="3" stroke-dasharray="11 9"/>
+    </g>
+    <g transform="translate(560 560)" filter="url(#lift)">
+      <g filter="url(#felt)">
+        <path d="M-78 -190 h34 v352 h-34 z M-78 20 h150 v30 h-150 z M40 46 h32 v116 h-32 z" fill="#d9b36a"/>
+        <g fill="#c9673e"><use href="#sitter"/></g>
+        <circle cx="0" cy="-118" r="44" fill="#c98f62"/>
+      </g>
+      <path d="M-61 -176 V150" stroke="#7a5a20" stroke-width="3" stroke-dasharray="12 10"/>
+      <path d="M-24 -58 h48 v70" fill="none" stroke="#f7e3d6" stroke-width="3" stroke-dasharray="11 9"/>
+    </g>
+    <g transform="translate(870 560)" filter="url(#lift)">
+      <g filter="url(#felt)">
+        <path d="M-78 -190 h34 v352 h-34 z M-78 20 h150 v30 h-150 z M40 46 h32 v116 h-32 z" fill="#d9b36a"/>
+        <g fill="#7b4f8c"><use href="#sitter"/></g>
+        <circle cx="0" cy="-118" r="44" fill="#8a5a3c"/>
+      </g>
+      <path d="M-61 -176 V150" stroke="#7a5a20" stroke-width="3" stroke-dasharray="12 10"/>
+      <path d="M-24 -58 h48 v70" fill="none" stroke="#efe2f4" stroke-width="3" stroke-dasharray="11 9"/>
+    </g>
+  </g>
+  <!-- those who walk out: smaller as they near the door -->
+  <g filter="url(#lift)">
+    <g filter="url(#felt)">
+      <g transform="translate(1068 566)"><circle cx="0" cy="-130" r="34" fill="#f0c9a0"/><path d="M-28 -92 h56 v132 h-56 z" fill="#e3c04a"/><path d="M-26 36 l-22 122 h28 l22 -110 l30 110 h28 l-34 -122 z" fill="#3b3350"/></g>
+      <g transform="translate(1176 580) scale(.86)"><circle cx="0" cy="-130" r="34" fill="#8a5a3c"/><path d="M-28 -92 h56 v132 h-56 z" fill="#5f9c78"/><path d="M-26 36 l-22 122 h28 l22 -110 l30 110 h28 l-34 -122 z" fill="#3b3350"/></g>
+      <g transform="translate(1340 596) scale(.72)"><circle cx="0" cy="-130" r="34" fill="#c98f62"/><path d="M-28 -92 h56 v132 h-56 z" fill="#b0452f"/><path d="M-26 36 l-22 122 h28 l22 -110 l30 110 h28 l-34 -122 z" fill="#3b3350"/></g>
+      <g transform="translate(1440 606) scale(.6)"><circle cx="0" cy="-130" r="34" fill="#f0c9a0"/><path d="M-28 -92 h56 v132 h-56 z" fill="#2f6f9a"/><path d="M-26 36 l-22 122 h28 l22 -110 l30 110 h28 l-34 -122 z" fill="#3b3350"/></g>
+    </g>
+  </g>
+  <!-- a gramophone horn: the music -->
+  <g transform="translate(110 250)" filter="url(#lift)">
+    <g filter="url(#felt)">
+      <path d="M0 60 L120 -40 Q170 20 150 110 Z" fill="#e3c04a"/>
+      <rect x="-40" y="56" width="70" height="60" fill="#8a5a36"/>
+    </g>
+    <path d="M196 -30 q26 40 6 86 M236 -54 q40 62 10 132" fill="none" stroke="#f1e3c0" stroke-width="5" stroke-dasharray="14 12" stroke-linecap="round"/>
+  </g>
+  <!-- blanket stitch round the whole piece -->
+  <rect x="26" y="26" width="1548" height="848" fill="none" stroke="#f1e3c0" stroke-width="5" stroke-dasharray="4 26" stroke-linecap="round"/>
+  <rect x="40" y="40" width="1520" height="820" fill="none" stroke="#f1e3c0" stroke-width="2" opacity=".6"/>
+</svg>
