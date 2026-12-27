@@ -1,0 +1,36 @@
+<!-- Pointillist painting, dots of pure colour: a clothesline of blue work shirts strung between two posts. One tall post still stands; the other has been pulled over, and the last shirt trails on the grass. -->
+<!DOCTYPE html><meta charset="utf-8"><style>html,body{margin:0;height:100%;overflow:hidden;background:#e9dcc0}canvas{display:block;width:100vw;height:100vh}</style>
+<canvas id="c" width="1600" height="900"></canvas>
+<script>
+let s=11;const R=()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const b=document.createElement('canvas');b.width=1600;b.height=900;const g=b.getContext('2d',{willReadFrequently:true});
+let k=g.createLinearGradient(0,0,0,560);k.addColorStop(0,'#5f9fd0');k.addColorStop(.6,'#bcd6da');k.addColorStop(1,'#f8dfa4');g.fillStyle=k;g.fillRect(0,0,1600,900);
+g.fillStyle='#fff3cf';g.beginPath();g.arc(1330,190,72,0,7);g.fill();
+g.fillStyle='#8fb0bd';g.beginPath();g.moveTo(0,520);g.quadraticCurveTo(300,420,640,510);g.quadraticCurveTo(1000,430,1600,520);g.lineTo(1600,600);g.lineTo(0,600);g.fill();
+k=g.createLinearGradient(0,540,0,900);k.addColorStop(0,'#c3c65a');k.addColorStop(1,'#4d8a3c');g.fillStyle=k;g.fillRect(0,548,1600,360);
+// long shadows
+g.fillStyle='rgba(38,62,98,.6)';g.beginPath();g.ellipse(150,812,150,17,0,0,7);g.fill();g.beginPath();g.ellipse(900,838,560,24,0,0,7);g.fill();
+const post=(x,y,h,a)=>{g.save();g.translate(x,y);g.rotate(a);g.fillStyle='#7b3f22';g.fillRect(-17,-h,34,h);g.fillStyle='#c9793a';g.fillRect(-17,-h,11,h);g.fillStyle='#7b3f22';g.fillRect(-75,-h+16,150,24);g.restore()};
+post(190,808,650,0);post(1180,806,430,1.17);
+g.fillStyle='#6b4a2a';g.beginPath();g.ellipse(1180,812,72,22,0,0,7);g.fill();
+// the line: from top of the first post to top of the fallen one
+const A=[225,182],B=[1566,640];const L=t=>{const x=A[0]+(B[0]-A[0])*t;return[x,A[1]+(B[1]-A[1])*t+4*100*t*(1-t)]};
+g.strokeStyle='#40342f';g.lineWidth=7;g.beginPath();for(let i=0;i<=60;i++){const p=L(i/60);i?g.lineTo(...p):g.moveTo(...p)}g.stroke();
+const cols=['#2659a8','#2f6fc0','#1f4a93','#2b64b4','#3273bd'];
+[.06,.21,.36,.51,.66].forEach((t,i)=>{const[x,y]=L(t+.05),q=L(t+.06),an=Math.atan2(q[1]-y,q[0]-x);
+ const ground=818,h=250;g.save();g.translate(x,y);g.rotate(an*.55);
+ g.fillStyle=cols[i];g.beginPath();g.moveTo(-72,0);g.lineTo(-30,-3);g.quadraticCurveTo(0,26,30,-3);g.lineTo(72,0);g.lineTo(108,118);g.lineTo(70,130);g.lineTo(60,84);
+ const f=Math.max(0,y+h-ground);g.lineTo(66,h-f);if(f){g.lineTo(120,h-f+16);g.lineTo(-104,h-f+20)}g.lineTo(-66,h-f);g.lineTo(-60,84);g.lineTo(-70,130);g.lineTo(-108,118);g.closePath();g.fill();
+ g.strokeStyle='#12305f';g.lineWidth=6;g.beginPath();g.moveTo(0,20);g.lineTo(0,h-f-6);g.stroke();
+ g.fillStyle='#fdf1d2';g.fillRect(18,58,38,22);g.fillStyle='rgba(255,255,255,.22)';g.fillRect(-60,20,22,h-f-30);
+ g.fillStyle='#e8a33b';g.fillRect(-58,-16,13,34);g.fillRect(45,-16,13,34);g.restore()});
+const px=g.getImageData(0,0,1600,900).data,c=document.getElementById('c').getContext('2d');
+c.fillStyle='#e9dcc0';c.fillRect(0,0,1600,900);
+const cl=v=>Math.max(0,Math.min(255,v));
+const pass=(n,r0,r1,j)=>{const st=Math.sqrt(1600*900/n);const pts=[];for(let y=0;y<900;y+=st)for(let x=0;x<1600;x+=st)pts.push([x+R()*st,y+R()*st,R()]);pts.sort((a,b)=>a[2]-b[2]);
+ for(const[x,y]of pts){const X=Math.min(1599,x|0),Y=Math.min(899,y|0),i=(Y*1600+X)*4;let r=px[i],G=px[i+1],B=px[i+2];
+  const u=R();const w=(R()-.5)*j;r+=w;G+=w*.8;B+=w*.9;
+  if(u<.09){r+=62;G+=22;B-=34}else if(u<.18){r-=42;G-=8;B+=52}else if(u<.23){r+=46;G-=24;B+=22}
+  c.fillStyle=`rgb(${cl(r)|0},${cl(G)|0},${cl(B)|0})`;c.beginPath();c.arc(x,y,r0+R()*(r1-r0),0,7);c.fill()}};
+pass(26000,5,8,34);pass(42000,2.6,4.6,54);
+</script>
