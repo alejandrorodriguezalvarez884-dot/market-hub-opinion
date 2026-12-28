@@ -1,0 +1,25 @@
+<!-- Vintage board game, printed card with worn folds: a winding path of fifty squares ends at a small sun; a gate stands open beside the first square, but the pawn walks on past it. -->
+<!DOCTYPE html><meta charset="utf-8"><style>html,body{margin:0;height:100%;background:#e8d5a6;overflow:hidden}svg{width:100vw;height:100vh;display:block}</style><svg id="s" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg"></svg><script>
+const C=['#d9573b','#f0c14b','#2f7f79','#f6ead0'],ink='#2b2a33';
+// serpentine path, 50 squares: 4 rows joined by half-circle bends
+const pts=[];const L=1160,x0=220,R=88,y0=752;const seg=[];
+for(let r=0;r<4;r++){const y=y0-r*2*R;const a=r%2?[x0+L,y]:[x0,y],b=r%2?[x0,y]:[x0+L,y];
+ for(let i=0;i<=200;i++)pts.push([a[0]+(b[0]-a[0])*i/200,y]);
+ if(r<3){const cx=b[0],d=r%2?-1:1;for(let i=1;i<60;i++){const t=Math.PI*i/60;pts.push([cx+d*R*Math.sin(t),y-R+R*Math.cos(t)])}}}
+const D=[0];for(let i=1;i<pts.length;i++)D.push(D[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+const T=D.at(-1);function at(d){let i=D.findIndex(v=>v>=d);if(i<1)i=1;const k=(d-D[i-1])/(D[i]-D[i-1]||1),a=pts[i-1],b=pts[i];const x=a[0]+(b[0]-a[0])*k,y=a[1]+(b[1]-a[1])*k,l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return[x,y,-(b[1]-a[1])/l,(b[0]-a[0])/l]}
+const w=48;let o=`<defs><filter id="p" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .55 -.24"/></filter><filter id="r"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter></defs>
+<rect width="1600" height="900" fill="#e8d5a6"/><rect x="26" y="26" width="1548" height="848" rx="26" fill="#a9c9a4" stroke="${ink}" stroke-width="6"/><rect x="44" y="44" width="1512" height="812" rx="16" fill="none" stroke="#f6ead0" stroke-width="5"/><g filter="url(#r)">`;
+// scenery between the rows
+for(const [x,y,s] of [[470,664,1],[620,664,.8],[1010,664,1.1],[380,488,.9],[760,488,1.1],[1180,488,.9],[560,312,1],[940,312,.8]])o+=`<g transform="translate(${x},${y}) scale(${s*.62})"><path d="M0,-52 L34,20 H-34Z" fill="#2f7f79" stroke="${ink}" stroke-width="5"/><rect x="-6" y="20" width="12" height="18" fill="${ink}"/></g>`;
+for(let n=0;n<50;n++){let A=[],B=[];for(let j=0;j<=8;j++){const [x,y,nx,ny]=at(T*(n+j/8)/50);A.push([x+nx*w,y+ny*w]);B.unshift([x-nx*w,y-ny*w])}
+ o+=`<polygon points="${A.concat(B).map(p=>p.map(v=>v.toFixed(1))).join(' ')}" fill="${C[n%4]}" stroke="${ink}" stroke-width="5" stroke-linejoin="round"/>`;
+ const [x,y]=at(T*(n+.5)/50);if(n!=2&&n!=49)o+=`<text x="${x}" y="${y+12}" text-anchor="middle" font-family="Georgia" font-weight="bold" font-size="34" fill="${n%4==0||n%4==2?'#f6ead0':ink}">${n+1}</text>`}
+// sun on the last square
+{const [x,y]=at(T*49.5/50);let q='';for(let i=0;i<16;i++){const a=i*Math.PI/8;q+=`<path d="M${x+58*Math.cos(a-.13)},${y+58*Math.sin(a-.13)} L${x+96*Math.cos(a)},${y+96*Math.sin(a)} L${x+58*Math.cos(a+.13)},${y+58*Math.sin(a+.13)}Z" fill="#d9573b" stroke="${ink}" stroke-width="3"/>`}o+=q+`<circle cx="${x}" cy="${y}" r="58" fill="#f0c14b" stroke="${ink}" stroke-width="6"/>`}
+// open gate under square one
+{const [x]=at(T*.5/50);o+=`<g transform="translate(${x-14},842)"><path d="M-52,8 V-40 M52,8 V-40" stroke="${ink}" stroke-width="13" stroke-linecap="round"/><path d="M-52,-34 L-104,-52 V-4 L-52,6Z M52,-34 L104,-52 V-4 L52,6Z" fill="#f6ead0" stroke="${ink}" stroke-width="6"/></g>`}
+// pawn on square three
+{const [x,y]=at(T*2.5/50);o+=`<ellipse cx="${x+10}" cy="${y+30}" rx="60" ry="17" fill="${ink}" opacity=".35"/><path d="M${x-48},${y+28} C${x-40},${y-20} ${x-16},${y-30} ${x-16},${y-84} H${x+16} C${x+16},${y-30} ${x+40},${y-20} ${x+48},${y+28}Z" fill="#7a2f5d" stroke="${ink}" stroke-width="6"/><circle cx="${x}" cy="${y-106}" r="37" fill="#7a2f5d" stroke="${ink}" stroke-width="6"/><circle cx="${x-12}" cy="${y-118}" r="9" fill="#d79ac0"/>`}
+o+=`</g><path d="M800,26V874" stroke="#5b4a2a" stroke-width="3" opacity=".45"/><path d="M806,26V874" stroke="#fff6dc" stroke-width="4" opacity=".5"/><rect width="1600" height="900" filter="url(#p)"/>`;
+s.innerHTML=o;</script>
