@@ -1,0 +1,40 @@
+<!-- Paint-by-numbers canvas: a reservoir run low beside a lush garden fed by its own pipe. A tanker pours water back in, and that part of the picture is still unpainted, just outlines and numbers. -->
+<!DOCTYPE html><meta charset="utf-8"><style>html,body{margin:0;height:100%;overflow:hidden;background:#f7f4ea}svg{width:100vw;height:100vh;display:block}</style>
+<svg id="s" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg"></svg><script>
+const O='#7f9bb5',P={1:'#bfe0e6',2:'#f3c98b',3:'#8fb06a',4:'#4f7f4a',5:'#c98a5a',6:'#2f7fa3',7:'#e2604a',8:'#8a5a3c',9:'#f2e2a8',10:'#5b6d7d',11:'#1f5f80',12:'#d9a273'};
+let o=`<defs><filter id="e" x="-1%" y="-1%" width="102%" height="102%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
+<filter id="w" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="2"/><feColorMatrix values="0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .5 -.2"/></filter>
+<filter id="b" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".02 .12" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 -.36"/></filter></defs><rect width="1600" height="900" fill="#f7f4ea"/><g filter="url(#e)">`;
+const r=(d,n,on=1)=>o+=`<path d="${d}" fill="${on?P[n]:'#f7f4ea'}" stroke="${O}" stroke-width="3" stroke-linejoin="round"/>`;
+const t=(x,y,n)=>o+=`<text x="${x}" y="${y}" font-family="Helvetica,Arial" font-size="24" fill="#6c89a5" text-anchor="middle">${n}</text>`;
+const c=(x,y,q)=>`M${x-q} ${y}A${q} ${q} 0 1 0 ${x+q} ${y}A${q} ${q} 0 1 0 ${x-q} ${y}Z`;
+// sky and hills
+r('M0 0H1600V420H0Z',1);r('M0 0H1600V110Q1200 190 800 120T0 170Z',9);r(c(300,150,62),2);
+r('M0 330Q220 200 460 300T900 280T1300 260T1600 310V480H0Z',3);r('M0 390Q300 310 620 380T1180 350T1600 380V520H0Z',4);
+// ground, cut away
+r('M0 440H1600V900H0Z',5);r('M0 560Q160 540 300 575T520 560V900H0Z',12);r('M0 700Q200 670 520 720V900H0Z',8);r('M1420 440H1600V900H1380Z',12);r('M1450 640H1600V900H1400Z',8);
+// basin
+r('M520 440H1420L1340 850H600Z',9);
+for(const[a,b]of[[470,520],[520,570]])r(`M${520+(a-440)*.195} ${a}H${1420-(a-440)*.195}L${1420-(b-440)*.195} ${b}H${520+(b-440)*.195}Z`,2);
+// refilled water: unpainted bands
+const L=y=>520+(y-440)*.195,R=y=>1420-(y-440)*.195;
+const band=(a,b,n,on)=>{let d=`M${L(a)} ${a}`;for(let i=1;i<=6;i++){const x0=L(a)+(R(a)-L(a))*(i-.5)/6,x=L(a)+(R(a)-L(a))*i/6;d+=`Q${x0} ${a+(i%2?-16:16)} ${x} ${a}`}
+ d+=`L${R(b)} ${b}`;for(let i=5;i>=0;i--){const x0=L(b)+(R(b)-L(b))*(i+.5)/6,x=L(b)+(R(b)-L(b))*i/6;d+=`Q${x0} ${b+(i%2?16:-16)} ${x} ${b}`}r(d+'Z',n,on)};
+band(570,635,1,0);band(635,700,6,0);band(700,760,11,0);
+for(let i=0;i<8;i++){t(610+i*98,612,1);t(622+i*94,676,6);t(632+i*90,738,11)}
+band(760,806,6,1);r(`M${L(806)} 806H${R(806)}L1340 850H600Z`,11);
+// pipe from the bottom of the basin up to the garden
+r('M604 800L598 834H300V500H336V800Z',10);r('M286 470H350V504H286Z',10);
+// spray
+for(const[x,y,q]of[[230,395,15],[265,360,17],[318,340,19],[372,360,17],[408,395,15],[200,440,12],[438,440,12]])r(c(x,y,q),6);
+// garden
+for(const[x,y,q,n]of[[60,400,66,4],[140,420,54,3],[470,420,50,4],[30,450,44,3],[195,470,34,4],[420,468,30,3]])r(c(x,y,q),n);
+for(const[x,y]of[[50,370],[95,410],[30,425],[140,395],[165,435],[455,400],[490,430],[195,465],[420,462],[70,455]]){r(c(x,y,15),7);r(c(x,y,6),9)}
+// tanker truck
+r('M1130 250H1440Q1476 250 1476 312T1440 374H1130Q1096 374 1096 312T1130 250Z',7);r('M1130 290H1440Q1470 292 1476 312H1096Q1100 292 1130 290Z',2);r('M1490 280H1550L1590 330V400H1490Z',2);r('M1506 294H1544L1568 330H1506Z',1);r('M1090 374H1592V404H1090Z',10);
+for(const x of[1170,1250,1420,1540]){r(c(x,414,32),10);r(c(x,414,13),9)}
+r('M1098 330L1046 346V384L1098 364Z',10);
+// the pour, unpainted
+r('M1046 350Q960 372 950 480V584Q985 560 1010 580V490Q1012 420 1046 384Z',1,0);t(980,470,6);t(981,540,1);
+o+=`</g><rect width="1600" height="900" filter="url(#b)" opacity=".35"/><rect width="1600" height="900" filter="url(#w)"/>`;
+s.innerHTML=o;</script>

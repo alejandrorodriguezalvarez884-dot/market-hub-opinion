@@ -1,0 +1,40 @@
+<!-- Court playing card, landscape, on green felt: one crowned merchant drawn twice by half-turn symmetry; each half hands a gold coin to the other across the diagonal. -->
+<!DOCTYPE html><meta charset="utf-8"><style>html,body{margin:0;height:100%;overflow:hidden;background:#1f5a41}svg{width:100vw;height:100vh;display:block}</style>
+<svg viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<filter id="felt" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 .12  0 0 0 0 .07  0 0 0 1.1 -.35"/></filter>
+<filter id="ink" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
+<filter id="paper" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".012 .02" numOctaves="4" seed="8"/><feColorMatrix values="0 0 0 0 .55  0 0 0 0 .38  0 0 0 0 .15  0 0 0 .7 -.25"/></filter>
+<filter id="sh" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="10" dy="16" stdDeviation="14" flood-color="#000" flood-opacity=".5"/></filter>
+<radialGradient id="v"><stop offset=".5" stop-opacity="0"/><stop offset="1" stop-opacity=".45"/></radialGradient>
+<pattern id="dia" width="44" height="44" patternUnits="userSpaceOnUse"><rect width="44" height="44" fill="#b3282d"/><path d="M22 3L41 22 22 41 3 22Z" fill="#e9b43c" stroke="#17233f" stroke-width="3"/><circle cx="22" cy="22" r="6" fill="#17233f"/></pattern>
+<pattern id="str" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="26" height="26" fill="#17233f"/><rect width="9" height="26" fill="#e9b43c"/></pattern>
+<clipPath id="half"><path d="M190 120H980L620 780H190Z"/></clipPath>
+<g id="coin"><circle r="62" fill="#e9b43c" stroke="#17233f" stroke-width="7"/><circle r="45" fill="none" stroke="#17233f" stroke-width="4" stroke-dasharray="5 9"/><path d="M0-27L22 0 0 27-22 0Z" fill="#b3282d" stroke="#17233f" stroke-width="4"/></g>
+<g id="man" stroke="#17233f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M190 780V560Q270 455 400 450Q560 450 640 560L745 552L620 780Z" fill="url(#dia)"/>
+ <path d="M340 455L425 640 510 455Z" fill="#f4ead0"/><path d="M382 455L425 780 468 455Z" fill="url(#str)"/>
+ <path d="M300 452Q425 530 550 452L535 420H315Z" fill="#f4ead0"/>
+ <path d="M318 270Q268 350 300 425Q335 440 345 400V280ZM532 270Q582 350 550 425Q515 440 505 400V280Z" fill="#e9b43c"/>
+ <path d="M335 255H515V350Q510 440 425 455Q340 440 335 350Z" fill="#f7e6cb"/>
+ <path d="M365 318Q385 304 405 318M445 318Q465 304 485 318" fill="none"/><circle cx="386" cy="332" r="6" fill="#17233f"/><circle cx="466" cy="332" r="6" fill="#17233f"/>
+ <path d="M428 325L415 372H434" fill="none"/><path d="M402 398Q425 408 448 398" fill="none" stroke="#b3282d"/>
+ <path d="M318 262L300 160 362 205 425 145 488 205 550 160 532 262Z" fill="#e9b43c"/><path d="M316 262H534V236H316Z" fill="#b3282d"/>
+ <circle cx="300" cy="156" r="12" fill="#b3282d"/><circle cx="425" cy="142" r="13" fill="#b3282d"/><circle cx="550" cy="156" r="12" fill="#b3282d"/>
+</g>
+<g id="arm" stroke="#17233f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M520 520Q610 420 700 345L752 392Q680 500 585 610Z" fill="url(#str)"/><path d="M688 340L720 312 778 366 748 400Z" fill="#f4ead0"/>
+ <path d="M722 318Q748 285 790 282Q812 286 800 304L778 312Q820 308 832 322Q832 338 806 340Q824 346 818 360Q800 376 768 368Z" fill="#f7e6cb"/>
+</g>
+</defs>
+<rect width="1600" height="900" fill="#23694b"/><rect width="1600" height="900" filter="url(#felt)"/>
+<g transform="rotate(-2 800 450)">
+<rect x="150" y="80" width="1300" height="740" rx="46" fill="#f6eed8" filter="url(#sh)"/>
+<g filter="url(#ink)"><rect x="190" y="120" width="1220" height="660" fill="#f6eed8"/>
+<g clip-path="url(#half)"><use href="#man"/></g><g transform="rotate(180 800 450)"><g clip-path="url(#half)"><use href="#man"/></g></g>
+<path d="M980 120L620 780" stroke="#17233f" stroke-width="7"/>
+<use href="#arm"/><use href="#coin" x="868" y="262"/>
+<g transform="rotate(180 800 450)"><use href="#arm"/><use href="#coin" x="868" y="262"/></g>
+<rect x="190" y="120" width="1220" height="660" fill="none" stroke="#17233f" stroke-width="6"/></g>
+<rect x="150" y="80" width="1300" height="740" rx="46" filter="url(#paper)" opacity=".5"/></g>
+<rect width="1600" height="900" fill="url(#v)"/></svg>
