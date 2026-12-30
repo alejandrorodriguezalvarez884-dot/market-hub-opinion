@@ -1,0 +1,21 @@
+<!-- Patchwork quilt: fifty printed-cotton squares, each hand-stitched with the outline of an envelope that is not there; one square alone holds a real envelope, in gold cloth. -->
+<!DOCTYPE html><meta charset="utf-8"><style>html,body{margin:0;height:100%;overflow:hidden;background:#33405c}svg{width:100vw;height:100vh;display:block}</style>
+<svg id="s" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg"></svg><script>
+const C=['#46587c','#6f88a8','#a9b9c6','#8a5a6b','#c79a9b','#38476a'],T='#f2ead8';let r=9;const R=()=>(r=(r*16807)%2147483647)/2147483647;
+let d='',o='';
+C.forEach((c,i)=>{const l=['#ffffff','#22304e'][i%2],m=[`<circle cx="10" cy="10" r="3"/>`,`<path d="M0 10H20" stroke="${l}" stroke-width="3"/>`,`<path d="M10 4V16M4 10H16" stroke="${l}" stroke-width="2.5"/>`,`<circle cx="5" cy="5" r="2.4"/><circle cx="15" cy="15" r="2.4"/>`,`<path d="M0 20L20 0" stroke="${l}" stroke-width="2.5"/>`,`<path d="M0 10H20M10 0V20" stroke="${l}" stroke-width="1.6"/>`][i];
+d+=`<pattern id="c${i}" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="${c}"/><g fill="${l}" opacity=".32">${m}</g></pattern>`});
+d+=`<filter id="w" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".5 .5" numOctaves="2" seed="2"/><feColorMatrix values="0 0 0 0 .1 0 0 0 0 .1 0 0 0 0 .15 0 0 0 .8 -.32"/></filter>
+<radialGradient id="puff" cx=".42" cy=".38" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".24"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#0b1226" stop-opacity=".5"/></radialGradient>
+<filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6"/></filter>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="4" dy="7" stdDeviation="5" flood-color="#0b1226" flood-opacity=".6"/></filter>`;
+let prev=[];
+for(let y=0;y<5;y++)for(let x=0;x<10;x++){let k;do k=Math.floor(R()*6);while(k===prev[y*10+x-1]&&x||k===prev[(y-1)*10+x]);prev[y*10+x]=k;
+ const X=x*160,Y=y*180,on=x===6&&y===2;
+ o+=`<rect x="${X}" y="${Y}" width="160" height="180" fill="${on?'#26324f':`url(#c${k})`}"/><rect x="${X}" y="${Y}" width="160" height="180" fill="url(#puff)"/>`;
+ const e=`<rect x="-52" y="-35" width="104" height="70" rx="3"/><path d="M-52 -35L0 8L52 -35"/>`;
+ if(!on)o+=`<g transform="translate(${X+80} ${Y+90}) rotate(${R()*8-4})" fill="none" stroke="${k===2||k===4?'#22304e':T}" stroke-width="4.2" stroke-dasharray="10 7" stroke-linecap="round">${e}</g>`}
+let q='';for(let x=1;x<10;x++)q+=`M${x*160} 0V900`;for(let y=1;y<5;y++)q+=`M0 ${y*180}H1600`;
+o+=`<path d="${q}" stroke="#131c33" stroke-width="5" opacity=".7"/><path d="${q}" transform="translate(9 9)" stroke="${T}" stroke-width="2.6" stroke-dasharray="9 8" fill="none" opacity=".65"/>`;
+o+=`<g transform="translate(1040 450) rotate(-4) scale(1.32)" filter="url(#sh)"><rect x="-54" y="-37" width="108" height="74" rx="3" fill="#e6b13a"/><path d="M-54 37L-12 -2M54 37L12 -2" stroke="#a87414" stroke-width="3"/><path d="M-54 -37L0 10L54 -37Z" fill="#f4cb62" stroke="#a87414" stroke-width="3"/><rect x="-49" y="-32" width="98" height="64" fill="none" stroke="#fff6da" stroke-width="2.4" stroke-dasharray="6 5"/><circle cy="8" r="11" fill="#b23a3a" stroke="#7d2222" stroke-width="2"/></g>`;
+s.innerHTML=`<defs>${d}</defs><g filter="url(#wob)">${o}</g><rect width="1600" height="900" filter="url(#w)" opacity=".55"/>`;</script>
