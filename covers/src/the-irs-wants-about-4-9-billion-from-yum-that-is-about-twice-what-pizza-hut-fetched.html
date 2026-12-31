@@ -1,0 +1,37 @@
+<!-- Cartoon inked with a pen on a paper napkin, one wash of grey-blue and a coffee ring: an elephant sits at a tiny restaurant table; the waiter looks the other way and holds up a bill that says zero. -->
+<!DOCTYPE html><meta charset="utf-8"><style>html,body{margin:0;height:100%;overflow:hidden;background:#7b4a2e}svg{width:100vw;height:100vh;display:block}</style>
+<svg id="s" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg"></svg><script>
+const k='#23263a',p='#fbf7ec',b='#a9bccb',y='#e8b13a';let o=`<defs>
+<filter id="i" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="3" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9"/></filter>
+<filter id="h" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="4" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="34"/></filter>
+<filter id="wd" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".004 .12" numOctaves="4" seed="2"/><feColorMatrix values="0 0 0 0 .16 0 0 0 0 .08 0 0 0 0 .03 0 0 0 1.6 -.6"/></filter>
+<filter id="sh"><feDropShadow dx="6" dy="12" stdDeviation="14" flood-opacity=".5"/></filter>
+<pattern id="e" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.2" fill="#d9d1bd"/><circle cx="14" cy="14" r="2.2" fill="#fff"/></pattern></defs>
+<rect width="1600" height="900" fill="#7b4a2e"/><rect width="1600" height="900" filter="url(#wd)"/>
+<g transform="rotate(-1.2 800 450)"><rect x="70" y="45" width="1460" height="810" fill="${p}" filter="url(#sh)"/>
+<path d="M70 45H1530V855H70ZM125 100V800H1475V100Z" fill="url(#e)" fill-rule="evenodd"/><path d="M800 45V855M70 450H1530" stroke="#ded5c0" stroke-width="3"/>
+<g fill="none" stroke="#9a6434" opacity=".42"><ellipse cx="1330" cy="225" rx="104" ry="100" stroke-width="13"/><ellipse cx="1333" cy="228" rx="97" ry="92" stroke-width="3"/></g>`;
+// wash
+o+=`<g fill="${b}" opacity=".75" filter="url(#h)"><ellipse cx="520" cy="520" rx="225" ry="225"/><circle cx="640" cy="300" r="135"/><ellipse cx="500" cy="300" rx="95" ry="125"/><path d="M700 330Q800 420 770 560L720 555Q730 440 640 400Z"/></g><ellipse cx="640" cy="770" rx="500" ry="20" fill="${b}" opacity=".5"/>`;
+o+=`<g filter="url(#i)" fill="none" stroke="${k}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+<path d="M330 760V640M590 760V690M300 640H560"/>
+<path d="M520 420Q330 400 300 560Q285 650 345 690H590Q690 690 712 600"/>
+<path d="M590 690Q600 740 580 762H720Q735 735 700 715Q690 640 640 610" fill="${b}" fill-opacity=".9"/><path d="M690 758v-14M665 758v-14" stroke-width="5"/>
+<path d="M305 590Q262 610 268 670M268 670l-12 22M268 670l12 22"/>
+<path d="M520 215Q590 140 690 175Q768 210 765 300Q762 330 775 360Q835 440 815 545Q806 590 770 580Q740 570 752 535Q770 440 700 400"/>
+<path d="M782 400l-34 20M804 450l-38 12M812 500l-42 4"/>
+<path d="M700 400Q690 440 640 442Q600 442 570 425"/>
+<path d="M694 392Q740 436 716 470Q690 452 668 410" fill="${p}"/>
+<path d="M585 215Q470 150 415 240Q375 320 430 400Q480 450 535 410Q600 350 585 215Z" fill="${b}" fill-opacity=".55"/><path d="M545 250Q480 220 455 290Q445 340 475 375"/>
+<circle cx="692" cy="268" r="8" fill="${k}"/><path d="M668 236Q692 218 716 234"/>
+<path d="M600 470Q700 490 806 588Q812 620 776 622Q700 560 590 556" fill="${b}"/>
+<path d="M755 625H1010L990 648H775Z" fill="${p}"/><path d="M882 648V755M820 762H944"/>
+<ellipse cx="900" cy="614" rx="62" ry="12" fill="${p}"/><path d="M968 622v-40M960 566v18M968 566v18M976 566v18" stroke-width="5"/></g>`;
+// waiter, looking right
+o+=`<g filter="url(#i)" stroke="${k}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+<path d="M1165 560L1150 762H1112M1235 560L1250 762H1292" fill="none"/>
+<path d="M1140 360Q1200 335 1262 360L1258 575H1142Z" fill="${k}"/><path d="M1178 350L1200 440L1226 350Z" fill="${p}"/><path d="M1142 520H1258V660Q1200 680 1142 660Z" fill="${p}"/>
+<path d="M1150 385Q1080 420 1070 330" fill="none" stroke-width="30"/><path d="M1252 385Q1310 450 1262 505" fill="none" stroke-width="26"/>
+<ellipse cx="1206" cy="272" rx="50" ry="60" fill="${p}"/><path d="M1252 262Q1292 282 1250 296" fill="${p}"/><path d="M1160 250Q1160 200 1215 204Q1250 208 1250 232Q1205 222 1176 262Z" fill="${k}"/><path d="M1226 262q12-8 20 0M1230 306q14 10 24 0" fill="none" stroke-width="6"/><path d="M1182 366l18 12 20-12v26l-20-12-18 12z" fill="${y}" stroke-width="6"/>
+<path d="M1012 158H1122V312L1104 300L1086 312L1067 300L1049 312L1030 300L1012 312Z" fill="${p}"/><ellipse cx="1067" cy="226" rx="23" ry="34" fill="none" stroke="${k}" stroke-width="12"/><path d="M1032 180H1102M1032 278H1102" stroke-width="4"/></g></g>`;
+s.innerHTML=o;</script>
