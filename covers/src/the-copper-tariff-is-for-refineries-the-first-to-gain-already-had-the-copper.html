@@ -1,0 +1,34 @@
+<!-- Hammered copper repousse panel with verdigris: a toll bar closes an empty road; behind it a cat sleeps on a great heap of copper coils. -->
+<!DOCTYPE html><meta charset="utf-8"><style>html,body{margin:0;height:100%;overflow:hidden;background:#5a2c18}svg{width:100vw;height:100vh;display:block}</style>
+<svg id="s" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg"></svg><script>
+let r=7;const R=()=>(r=(r*16807)%2147483647)/2147483647;
+let o=`<defs>
+<filter id="e" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="7" result="b"/><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="t"/><feColorMatrix in="t" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0 0 0 0" result="ta"/><feComposite in="b" in2="ta" operator="arithmetic" k2="1" k3=".22" result="h"/>
+<feDiffuseLighting in="h" surfaceScale="13" diffuseConstant="1.05" lighting-color="#fff" result="d"><feDistantLight azimuth="232" elevation="48"/></feDiffuseLighting><feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1.25" result="m"/>
+<feSpecularLighting in="h" surfaceScale="11" specularConstant=".75" specularExponent="22" lighting-color="#ffdcb8" result="p"><feDistantLight azimuth="232" elevation="46"/></feSpecularLighting><feComposite in="p" in2="SourceAlpha" operator="in" result="p2"/><feComposite in="m" in2="SourceAlpha" operator="in" result="m2"/><feMerge><feMergeNode in="m2"/><feMergeNode in="p2"/></feMerge></filter>
+<filter id="v" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".007 .011" numOctaves="5" seed="12"/><feColorMatrix values="0 0 0 0 .30 0 0 0 0 .66 0 0 0 0 .56 0 0 0 5 -2.75"/></filter>
+<filter id="ds"><feDropShadow dx="7" dy="10" stdDeviation="6" flood-color="#2a0f05" flood-opacity=".65"/></filter></defs>
+<rect width="1600" height="900" fill="#b5653a" filter="url(#e)"/>`;
+const g=(s)=>o+=`<g filter="url(#ds)"><g filter="url(#e)">${s}</g></g>`;
+// low sun and hills
+g(`<circle cx="330" cy="235" r="82" fill="#d98a52"/>`+[...Array(16)].map((_,i)=>`<rect x="324" y="95" width="12" height="42" rx="6" fill="#d98a52" transform="rotate(${i*22.5} 330 235)"/>`).join(''));
+g(`<path d="M50 500Q240 370 480 470T960 450T1550 470V846H50Z" fill="#a85a33"/>`);
+// road, empty, coming from the left
+g(`<path d="M50 790V660Q700 625 1550 660V790Z" fill="#c07045"/>`);
+g([0,1,2,3].map(i=>`<rect x="${110+i*165}" y="${704}" width="92" height="18" rx="9" fill="#8a4526"/>`).join(''));
+// heap of coils
+const coil=(x,y,a)=>{let t=`<g transform="translate(${x} ${y}) rotate(${a})">`;for(const q of [[92,58,'#d07a45'],[68,41,'#8e4626'],[58,34,'#db8a55'],[34,18,'#54240f']])t+=`<ellipse rx="${q[0]}" ry="${q[1]}" fill="${q[2]}"/>`;return t+'</g>'};
+for(const [n,x0,y] of [[4,1035,745],[4,1060,660],[3,1120,580],[2,1185,500],[1,1255,425]])for(let i=0;i<n;i++)g(coil(x0+i*142,y,R()*16-8));
+// cat asleep on top
+g(`<path d="M1140 372Q1130 272 1250 262Q1372 258 1382 345Q1384 385 1330 385H1180Q1140 385 1140 372Z" fill="#e39a63"/><path d="M1376 340Q1440 400 1350 404Q1270 404 1232 388L1240 372Q1300 384 1350 376Q1382 366 1356 340Z" fill="#c9733f"/>`);
+g(`<path d="M1120 300L1126 246L1158 274Q1178 268 1198 276L1232 250L1232 306Q1240 372 1176 374Q1112 372 1120 300Z" fill="#eeab76"/>`);
+o+=`<g fill="none" stroke="#4a1e0c" stroke-width="6" stroke-linecap="round"><path d="M1138 322q13 12 26 0M1188 322q13 12 26 0M1170 343l7 6 7-6M1110 340l-30-6M1110 352l-30 6M1242 340l26-6"/></g>`;
+// toll gate
+g(`<rect x="822" y="520" width="74" height="290" rx="10" fill="#8f4727"/><rect x="806" y="800" width="106" height="34" rx="8" fill="#7b3a1f"/><circle cx="859" cy="560" r="44" fill="#d98a52"/>`);
+g(`<rect x="190" y="538" width="690" height="44" rx="20" fill="#e6a36c"/>`);
+g([0,1,2,3,4].map(i=>`<path d="M${235+i*118} 540h52l-28 40h-52z" fill="#7b3a1f"/>`).join('')+`<rect x="196" y="575" width="26" height="245" rx="10" fill="#8f4727"/>`);
+// border of punched dots
+let b='';for(let x=30;x<1600;x+=44)b+=`<circle cx="${x}" cy="26" r="11"/><circle cx="${x}" cy="874" r="11"/>`;for(let y=70;y<860;y+=44)b+=`<circle cx="26" cy="${y}" r="11"/><circle cx="1574" cy="${y}" r="11"/>`;
+g(`<g fill="#cf7c48">${b}</g>`);
+o+=`<rect width="1600" height="900" filter="url(#v)" opacity=".5" style="mix-blend-mode:hard-light"/>`;
+s.innerHTML=o;</script>

@@ -1,0 +1,22 @@
+<!-- Cyanotype photogram, white shapes on brushed Prussian blue: three old door keys in a row, two snapped in half, one still whole. -->
+<!DOCTYPE html><meta charset="utf-8"><style>html,body{margin:0;height:100%;overflow:hidden;background:#efe9da}svg{width:100vw;height:100vh;display:block}</style>
+<svg id="s" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg"></svg><script>
+let r=11;const R=()=>(r=(r*16807)%2147483647)/2147483647;
+let strokes='';for(let i=0;i<23;i++){const y=70+i*34;strokes+=`<path d="M${70+R()*60} ${y+R()*14}Q800 ${y+R()*26-13} ${1530-R()*70} ${y+R()*14}" stroke-width="${44+R()*14}"/>`}
+const bow=`<path fill-rule="evenodd" d="M0-290C62-290 96-246 84-204C140-212 158-150 118-118C92-96 56-100 38-112L30-64H-30L-38-112C-56-100-92-96-118-118C-158-150-140-212-84-204C-96-246-62-290 0-290ZM0-262C-34-262-50-226-32-202L0-172L32-202C50-226 34-262 0-262ZM-96-178C-124-176-124-138-98-130C-72-126-54-144-46-158C-58-172-78-180-96-178ZM96-178C78-180 58-172 46-158C54-144 72-126 98-130C124-138 124-176 96-178Z"/><rect x="-36" y="-72" width="72" height="18" rx="6"/><rect x="-28" y="-46" width="56" height="12" rx="5"/>`;
+const upper=`${bow}<path d="M-15-40H15V62L4 48L-3 70L-15 54Z"/>`;
+const bottom=`<path d="M-15 62L-3 78L5 56L15 70V300Q0 318-15 300Z"/><path fill-rule="evenodd" d="M15 190H96V216H70V236H96V284H62V262H44V284H15Z"/>`;
+const whole=`${bow}<rect x="-15" y="-40" width="30" height="345" rx="12"/><path fill-rule="evenodd" d="M15 190H96V216H70V236H96V284H62V262H44V284H15Z"/>`;
+s.innerHTML=`<defs>
+<filter id="br" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".006 .09" numOctaves="4" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="46"/></filter>
+<filter id="bl" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".005 .012" numOctaves="5" seed="8"/><feColorMatrix values="0 0 0 0 .02 0 0 0 0 .09 0 0 0 0 .26 0 0 0 2.6 -1.1"/></filter>
+<filter id="gr" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="5"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.3 -.62"/></filter>
+<filter id="k" x="-30%" y="-20%" width="160%" height="140%"><feGaussianBlur stdDeviation="9" result="g"/><feColorMatrix in="g" values="0 0 0 0 .55 0 0 0 0 .76 0 0 0 0 .90 0 0 0 .75 0" result="h"/><feGaussianBlur in="SourceGraphic" stdDeviation="1.1" result="c"/><feMerge><feMergeNode in="h"/><feMergeNode in="c"/></feMerge></filter>
+<mask id="m"><g fill="none" stroke="#fff" stroke-linecap="round" filter="url(#br)">${strokes}</g></mask></defs>
+<rect width="1600" height="900" fill="#efe9da"/>
+<g mask="url(#m)"><rect width="1600" height="900" fill="#164a86"/><rect width="1600" height="900" filter="url(#bl)"/>
+<g fill="#f1f4ee" filter="url(#k)">
+<g transform="translate(400 445) rotate(-5)">${upper}</g><g transform="translate(452 505) rotate(24 0 180)">${bottom}</g>
+<g transform="translate(800 445) rotate(4)">${upper}</g><g transform="translate(762 512) rotate(-27 0 180)">${bottom}</g>
+<g transform="translate(1210 445)">${whole}</g></g>
+<rect width="1600" height="900" filter="url(#gr)" opacity=".28"/></g>`;</script>
